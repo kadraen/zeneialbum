@@ -1,1 +1,36 @@
-<p>album-list works!</p>
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h1 class="h4 mb-0">Albumok</h1>
+    <span class="badge text-bg-secondary">{{ sorok().length }} album</span>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col" class="text-end">#</th>
+          <th scope="col">Előadó</th>
+          <th scope="col">Cím</th>
+          <th scope="col" class="text-end">Év</th>
+          <th scope="col">Műfaj</th>
+          <th scope="col" class="text-end">Hossz</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (sor of sorok(); track sor.cim) {
+          <tr>
+            <td class="text-end text-body-secondary">{{ sor.helyezes }}.</td>
+            <td>{{ sor.eloado }}</td>
+            <td>
+              {{ sor.cim }}
+            </td>
+            <td class="text-end">{{ sor.ev }}</td>
+            <td>{{ sor.mufaj }}</td>
+            <td class="text-end text-nowrap">{{ sor.hossz }} perc</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</div>
