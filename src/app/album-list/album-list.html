@@ -18,11 +18,14 @@
       </thead>
       <tbody>
         @for (sor of sorok(); track sor.cim) {
-          <tr>
+          <tr [class.table-warning]="sor.dupla">
             <td class="text-end text-body-secondary">{{ sor.helyezes }}.</td>
             <td>{{ sor.eloado }}</td>
             <td>
               {{ sor.cim }}
+              @if (sor.dupla) {
+                <span class="badge rounded-pill text-bg-dark ms-1">Dupla album</span>
+              }
             </td>
             <td class="text-end">{{ sor.ev }}</td>
             <td>{{ sor.mufaj }}</td>

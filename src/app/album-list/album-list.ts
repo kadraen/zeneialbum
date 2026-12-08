@@ -1,8 +1,11 @@
 import { Component, computed, signal } from '@angular/core';
 import { Album, albumok } from '../albumok';
 
+export const DUPLA_ALBUM_HATAR = 50;
+
 export interface AlbumSor extends Album {
   helyezes: number;
+  dupla: boolean;
 }
 
 @Component({
@@ -18,6 +21,7 @@ export class AlbumList {
     this.albumok().map((album, index) => ({
       ...album,
       helyezes: index + 1,
+      dupla: album.hossz > DUPLA_ALBUM_HATAR,
     })),
   );
 
