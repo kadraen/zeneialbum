@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+in_use() {
+  lsof -nP -iTCP:"$1" -sTCP:LISTEN -t >/dev/null 2>&1 ||
+    (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null
+}
+id="$(docker compose ps -q app 2>/dev/null || true)"
+if [ -n "$id" ]; then
+  port="$(docker port "$id" | head -n 1 | sed 's/.*://')"
+else
+  port="${PORT:-4200}"
+  limit=$((port + 100))
+  while in_use "$port"; do
+    port=$((port + 1))
+    if [ "$port" -ge "$limit" ]; then
+      echo "No free port between ${PORT:-4200} and $limit" >&2
+      exit 1
+    fi
+  done
+fi
+
+echo "Serving on http://localhost:$port"
+PORT="$port" exec docker compose up "$@"
