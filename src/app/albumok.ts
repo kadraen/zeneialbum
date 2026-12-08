@@ -1,3 +1,13 @@
+/*
+* File: albumok.ts
+* Author: Kazi Máté Benjámin
+* Copyright: 2026, Kazi Máté Benjámin
+* Group: Szoft II-E
+* Date: 2026-12-08
+* Github: https://github.com/kadraen/
+* Licenc: MIT
+*/
+
 export interface Album {
   eloado: string;
   cim: string;
