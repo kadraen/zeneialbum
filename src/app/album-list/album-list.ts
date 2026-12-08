@@ -15,6 +15,7 @@ export interface AlbumSor extends Album {
   templateUrl: './album-list.html',
 })
 export class AlbumList {
+  protected readonly hatar = DUPLA_ALBUM_HATAR;
   protected readonly albumok = signal(albumok);
 
   protected readonly sorok = computed<AlbumSor[]>(() =>
@@ -25,4 +26,14 @@ export class AlbumList {
     })),
   );
 
+  protected readonly osszesHossz = computed(() => {
+    let osszeg = 0;
+    for (const album of this.albumok()) {
+      osszeg += album.hossz;
+    }
+    return osszeg;
+  });
+
+  protected readonly ora = computed(() => Math.floor(this.osszesHossz() / 60));
+  protected readonly perc = computed(() => this.osszesHossz() % 60);
 }

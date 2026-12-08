@@ -33,7 +33,17 @@
           </tr>
         }
       </tbody>
+      <tfoot class="table-group-divider">
+        <tr class="fw-semibold">
+          <th scope="row" colspan="5" class="text-end">Összes</th>
+          <td class="text-end text-nowrap">{{ osszesHossz() }} perc</td>
+        </tr>
+      </tfoot>
     </table>
   </div>
 
+  <div class="card-footer text-body-secondary small">
+    Összesen {{ ora() }} óra {{ perc() }} perc. Dupla albumnak számít, ami {{ hatar }} percnél
+    hosszabb.
+  </div>
 </div>
